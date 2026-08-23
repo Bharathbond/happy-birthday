@@ -1,0 +1,648 @@
+:root {
+    --bg-sandal: #f4d3b6;
+    --bg-dark-sandal: #d39e82;
+    --text-color: #4a3b32;
+    --glass-bg: rgba(255, 255, 255, 0.25);
+    --glass-border: rgba(255, 255, 255, 0.5);
+    
+    /* Character Colors */
+    --skin: #ffdbb4;
+    --hair-boy: #4a3b32;
+    --hair-girl: #8b4513;
+    --shirt-boy: #4a7c59;
+    --dress-girl: #d84b6b;
+    --pants-boy: #2c3e50;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--bg-sandal), var(--bg-dark-sandal));
+    color: var(--text-color);
+    height: 100vh;
+    width: 100vw;
+}
+
+/* Background elements */
+.background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.eclipse {
+    position: absolute;
+    top: 15%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    background: radial-gradient(circle at center, rgba(255, 255, 255, 1) 0%, rgba(255, 240, 200, 0.8) 15%, transparent 65%);
+    box-shadow: 0 0 120px rgba(255, 220, 150, 0.8), inset 0 0 50px rgba(255, 255, 255, 0.5);
+    z-index: 1;
+}
+
+.moon {
+    position: absolute;
+    top: 5%; 
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    box-shadow: inset -20px -20px 0px 5px rgba(255, 255, 255, 0.95);
+    z-index: 2;
+    filter: drop-shadow(0 0 20px rgba(255,255,255,0.6));
+}
+
+.stars {
+    width: 100%;
+    height: 100%;
+    background: transparent url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><circle cx="20" cy="20" r="1.5" fill="white" opacity="0.8"/><circle cx="150" cy="80" r="1" fill="white" opacity="0.6"/><circle cx="300" cy="40" r="2" fill="white" opacity="0.9"/><circle cx="80" cy="250" r="1.5" fill="white" opacity="0.7"/><circle cx="250" cy="300" r="1" fill="white" opacity="0.5"/><circle cx="350" cy="200" r="1.5" fill="white" opacity="0.8"/></svg>') repeat;
+    animation: twinkle 4s infinite alternate;
+}
+
+/* Forest / Bushes */
+.forest {
+    position: absolute;
+    bottom: -20px;
+    left: 0;
+    width: 100%;
+    height: 150px;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    font-size: 6rem;
+    z-index: 3;
+    transition: transform 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    white-space: nowrap;
+}
+
+.forest .tree, .forest .bush {
+    text-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    position: relative;
+}
+
+.forest .tree {
+    font-size: 8rem;
+    bottom: -30px;
+    z-index: 2;
+}
+
+.forest .bush {
+    font-size: 6rem;
+    bottom: -20px;
+    z-index: 3;
+}
+
+.hidden-forest {
+    transform: translateY(200px);
+}
+
+@keyframes twinkle {
+    0% { opacity: 0.6; }
+    100% { opacity: 1; }
+}
+
+/* Scenes */
+.scene {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 1s ease-in-out, transform 1s ease-in-out;
+}
+
+.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.95);
+}
+
+.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1);
+}
+
+/* Glassmorphism */
+.glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+}
+
+.glass-text {
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(5px);
+    padding: 10px 20px;
+    border-radius: 15px;
+    border: 1px solid rgba(255,255,255,0.4);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.speech-bubble {
+    padding: 12px 20px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-color);
+    text-align: center;
+    max-width: 160px;
+    position: relative;
+    z-index: 20;
+}
+
+.speech-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 15px 15px 0;
+    border-style: solid;
+    border-color: rgba(255, 255, 255, 0.4) transparent transparent transparent;
+}
+
+#scene2 .speech-bubble::after {
+    bottom: -15px;
+    top: auto;
+}
+
+/* Prevent overlapping in Scene 2 */
+#girl-container .speech-bubble {
+    transform: translateX(-15px);
+}
+
+#boy-container .speech-bubble {
+    transform: translateX(15px);
+}
+
+.character-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 80px;
+    z-index: 10;
+}
+
+.bottom-content {
+    position: absolute;
+    bottom: 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    z-index: 10;
+}
+
+.secret-text {
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: var(--text-color);
+}
+
+.arrow {
+    font-size: 2.5rem;
+    animation: bounce 2s infinite;
+    color: #fff;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.glass-btn {
+    padding: 15px 35px;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--text-color);
+    background: rgba(255, 255, 255, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 40px;
+    cursor: pointer;
+    backdrop-filter: blur(15px);
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.glass-btn:hover { background: rgba(255, 255, 255, 0.65); transform: translateY(-5px); box-shadow: 0 12px 30px rgba(0,0,0,0.15); }
+.glass-btn.success { background: rgba(144, 238, 144, 0.5); border-color: rgba(144, 238, 144, 0.8); }
+.glass-btn.danger { background: rgba(255, 99, 71, 0.5); border-color: rgba(255, 99, 71, 0.8); }
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-15px); }
+    60% { transform: translateY(-7px); }
+}
+
+/* =========================================
+   CSS CHIBI CHARACTERS
+   ========================================= */
+
+.chibi {
+    position: relative;
+    width: 100px;
+    height: 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    filter: drop-shadow(0 10px 10px rgba(0,0,0,0.15));
+}
+
+.scene1-boy {
+    margin-top: 20px;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+}
+
+.head {
+    width: 70px;
+    height: 70px;
+    background: var(--skin);
+    border-radius: 45%;
+    position: relative;
+    z-index: 10;
+    box-shadow: inset -5px -5px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+
+/* BOY HAIR */
+.hair-boy-back {
+    position: absolute;
+    top: -5px;
+    left: 10px; 
+    width: 80px;
+    height: 60px;
+    background: var(--hair-boy);
+    border-radius: 40px 40px 20px 20px;
+    z-index: 1; 
+}
+
+.hair-boy-front {
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    width: 80px;
+    height: 20px; 
+    background: var(--hair-boy);
+    border-radius: 40px 40px 10px 10px;
+    z-index: 20; 
+}
+.hair-boy-front::after {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 0px;
+    width: 15px;
+    height: 20px;
+    background: var(--hair-boy);
+    border-radius: 10px;
+    transform: rotate(20deg);
+}
+
+/* GIRL HAIR */
+.hair-girl-back {
+    position: absolute;
+    top: -5px;
+    left: 10px; 
+    width: 80px;
+    height: 95px;
+    background: var(--hair-girl);
+    border-radius: 40px 40px 20px 20px;
+    z-index: 1; 
+}
+
+.eyes {
+    position: absolute;
+    top: 35px; 
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    z-index: 15;
+}
+
+.eye {
+    width: 8px;
+    height: 8px;
+    background: #333;
+    border-radius: 50%;
+}
+
+.eyes.sad .eye { height: 6px; border-radius: 4px; transform: rotate(-10deg); }
+.eyes.sad .eye:last-child { transform: rotate(10deg); }
+.eyes.hit .eye { content: 'X'; background: transparent; border: 2px solid #333; border-radius: 0; width: 10px; height: 2px; transform: rotate(45deg); }
+.eyes.hit .eye::after { content: ''; position: absolute; width: 10px; height: 2px; background: #333; transform: rotate(90deg); }
+.eyes.happy .eye { height: 4px; border-radius: 5px 5px 0 0; border-top: 2px solid #333; background: transparent; }
+
+.mouth {
+    position: absolute;
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 6px;
+    border-radius: 0 0 10px 10px;
+    border-bottom: 2px solid #333;
+    z-index: 15;
+}
+
+.mouth.sad { border-bottom: none; border-top: 2px solid #333; border-radius: 10px 10px 0 0; top: 52px; }
+.mouth.hit { width: 15px; height: 15px; background: #d84b6b; border-radius: 50%; border: none; }
+
+.torso {
+    width: 45px;
+    height: 60px;
+    border-radius: 20px;
+    position: relative;
+    margin-top: -5px;
+    z-index: 5;
+    box-shadow: inset -5px -5px 10px rgba(0,0,0,0.1);
+}
+
+.boy-shirt { background: var(--shirt-boy); }
+.girl-dress { background: var(--dress-girl); width: 55px; border-radius: 25px 25px 5px 5px; clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%); }
+
+.arm {
+    width: 15px;
+    height: 55px;
+    background: var(--skin);
+    border-radius: 15px;
+    position: absolute;
+    top: 5px;
+    transform-origin: top center;
+    z-index: 6;
+    box-shadow: inset -3px -3px 5px rgba(0,0,0,0.1);
+}
+
+.boy-shirt .arm { background: var(--shirt-boy); }
+.boy-shirt .arm::after { content: ''; position: absolute; bottom: -10px; left: 0; width: 15px; height: 15px; background: var(--skin); border-radius: 50%; }
+
+.girl-dress .arm { background: var(--skin); }
+
+.left-arm { left: -10px; transform: rotate(20deg); }
+.right-arm { right: -10px; transform: rotate(-20deg); }
+
+.arm.down { transform: rotate(10deg); }
+.right-arm.down { transform: rotate(-10deg); }
+
+.leg {
+    width: 16px;
+    height: 55px;
+    background: var(--skin);
+    border-radius: 10px;
+    position: absolute;
+    bottom: -45px;
+    z-index: 4;
+}
+
+.boy-shirt .leg { background: var(--pants-boy); }
+.boy-shirt .leg::after { content: ''; position: absolute; bottom: -5px; left: -2px; width: 22px; height: 12px; background: #333; border-radius: 10px 10px 5px 5px; }
+
+.girl-dress .leg::after { content: ''; position: absolute; bottom: -5px; left: -2px; width: 20px; height: 12px; background: #8b4513; border-radius: 10px; }
+
+.left-leg { left: 5px; }
+.right-leg { right: 5px; }
+
+/* Scene 2 Styles */
+.interaction-area {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 50px; 
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding-bottom: 120px;
+    z-index: 10;
+}
+
+.character-wrapper {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#girl-container { z-index: 12; }
+#boy-container { z-index: 10; }
+
+#girl-container .speech-bubble, #boy-container .speech-bubble {
+    position: absolute;
+    top: -80px;
+    width: 180px;
+}
+
+/* TOP CORNER TAP INSTRUCTION */
+.top-message {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    padding: 10px 20px;
+    font-size: 1rem;
+    font-weight: 800;
+    text-align: right;
+    color: #d84b6b;
+    animation: popInCorner 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    z-index: 20;
+    pointer-events: none;
+    max-width: 250px;
+}
+
+@keyframes popInCorner {
+    0% { transform: scale(0); opacity: 0; transform-origin: top right; }
+    100% { transform: scale(1); opacity: 1; transform-origin: top right; }
+}
+
+.hit-effect {
+    position: absolute;
+    font-size: 5rem;
+    top: 30%;
+    right: -30px;
+    transform: translateY(-50%) scale(0);
+    z-index: 15;
+    opacity: 0;
+}
+
+/* Beating Animations */
+.slap-arm {
+    animation: slapArmAnim 0.35s ease-in-out forwards;
+}
+
+@keyframes slapArmAnim {
+    0% { transform: rotate(-10deg); }
+    40% { transform: rotate(110deg) scaleX(1.2) translateY(-10px); }
+    100% { transform: rotate(-10deg); }
+}
+
+.slap-move {
+    animation: slapMoveAnim 0.35s ease-in-out forwards;
+}
+
+@keyframes slapMoveAnim {
+    0% { transform: translateX(0); }
+    40% { transform: translateX(35px); } 
+    100% { transform: translateX(0); }
+}
+
+@keyframes hitAnim {
+    0% { transform: translateY(-50%) scale(0) rotate(-30deg); opacity: 0; }
+    30% { transform: translateY(-50%) scale(1.6) rotate(15deg); opacity: 1; }
+    100% { transform: translateY(-50%) scale(1) rotate(0deg); opacity: 0; }
+}
+
+.shake #boy-head { animation: shakeHead 0.4s cubic-bezier(.36,.07,.19,.97) both; }
+.shake #boy-body { animation: shakeBody 0.4s cubic-bezier(.36,.07,.19,.97) both; }
+
+@keyframes shakeHead {
+    10%, 90% { transform: translate3d(-3px, 0, 0) rotate(-5deg); }
+    20%, 80% { transform: translate3d(5px, 0, 0) rotate(15deg); }
+    30%, 50%, 70% { transform: translate3d(-10px, 0, 0) rotate(-20deg); }
+    40%, 60% { transform: translate3d(10px, 0, 0) rotate(20deg); }
+}
+
+@keyframes shakeBody {
+    10%, 90% { transform: translate3d(-1px, 0, 0); }
+    20%, 80% { transform: translate3d(2px, 0, 0); }
+    30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+    40%, 60% { transform: translate3d(4px, 0, 0); }
+}
+
+/* Flowers */
+.flying-flower {
+    position: absolute;
+    font-size: 3rem;
+    z-index: 30;
+    transition: all 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Restored Emoji Bouquet */
+.bouquet {
+    position: absolute;
+    font-size: 7rem;
+    top: 40px;
+    left: -20px;
+    transform: scale(0);
+    z-index: 25;
+    animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.bouquet.given {
+    left: -160px; /* Moves over to girl */
+    transition: left 1s ease-in-out;
+}
+
+/* Bouquet Arm */
+.give-flowers-arm {
+    transform: rotate(90deg) !important;
+    transition: transform 0.5s;
+}
+
+/* Decision Box */
+.decision-box {
+    position: absolute;
+    bottom: 12%; /* Moved further down so it definitely doesn't cover the bouquet */
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 30px; /* Increased gap */
+    z-index: 50; 
+}
+
+/* No Button Runaway State */
+.runaway-btn {
+    position: fixed !important;
+    transform: none !important;
+    z-index: 9999 !important;
+    transition: top 0.2s cubic-bezier(0.25, 1, 0.5, 1), left 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.final-quotes-box {
+    position: absolute;
+    bottom: 30px; 
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    z-index: 20;
+}
+
+.final-quotes {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--text-color);
+    text-align: center;
+    max-width: 85%;
+    line-height: 1.6;
+    animation: fadeIn 2s forwards;
+    padding: 15px 30px;
+}
+
+@keyframes popIn {
+    0% { transform: scale(0); opacity: 0; }
+    70% { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.top-message.final-style {
+    top: 15%; 
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    max-width: 90%;
+    font-size: 1.6rem;
+    animation: popInCenter 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes popInCenter {
+    0% { transform: translateX(-50%) scale(0); opacity: 0; }
+    70% { transform: translateX(-50%) scale(1.1); opacity: 1; }
+    100% { transform: translateX(-50%) scale(1); opacity: 1; }
+}
+
+@keyframes fadeIn {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Confetti / background flowers for final */
+.bg-flower {
+    position: absolute;
+    font-size: 2.5rem;
+    animation: floatBg 6s infinite ease-in-out alternate;
+    opacity: 0.7;
+    z-index: 5;
+    pointer-events: none;
+}
+
+@keyframes floatBg {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(-40px) rotate(360deg); }
+}

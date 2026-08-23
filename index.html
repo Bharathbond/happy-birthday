@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delayed Happy Birthday!</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background">
+        <div class="eclipse"></div>
+        <div class="moon"></div>
+        <div class="stars"></div>
+        
+        <!-- Trees and bushes that appear in scene 2 -->
+        <div id="forest" class="forest hidden-forest">
+            <div class="tree">🌳</div>
+            <div class="bush">🌺</div>
+            <div class="tree">🌲</div>
+            <div class="bush">🌸</div>
+            <div class="tree">🌳</div>
+            <div class="bush">🌺</div>
+            <div class="tree">🌲</div>
+        </div>
+    </div>
+
+    <!-- Scene 1: Entrance -->
+    <div id="scene1" class="scene active">
+        <div class="character-container">
+            <div class="speech-bubble glass">Sorry... 🥺</div>
+            
+            <!-- CSS Boy Character -->
+            <div class="chibi boy scene1-boy">
+                <div class="hair-boy-back"></div>
+                <div class="head">
+                    <div class="hair-boy-front"></div>
+                    <div class="eyes sad">
+                        <div class="eye"></div>
+                        <div class="eye"></div>
+                    </div>
+                    <div class="mouth sad"></div>
+                </div>
+                <div class="torso boy-shirt">
+                    <div class="arm left-arm down"></div>
+                    <div class="arm right-arm down"></div>
+                    <div class="leg left-leg"></div>
+                    <div class="leg right-leg"></div>
+                </div>
+            </div>
+            
+        </div>
+        
+        <div class="bottom-content">
+            <p class="secret-text glass-text">Want to know the secret sorry for?</p>
+            <div class="arrow">↓</div>
+            <button id="btn-next" class="glass-btn">Click here to know that secret</button>
+        </div>
+    </div>
+
+    <!-- Scene 2: The Interaction -->
+    <div id="scene2" class="scene hidden">
+        <!-- Tap instruction in top corner -->
+        <div id="top-message" class="top-message hidden glass">Tap to beat him and know the secret! 👊</div>
+        
+        <div class="interaction-area">
+            <!-- Girl Character -->
+            <div id="girl-container" class="character-wrapper">
+                <div id="girl-bubble" class="speech-bubble glass hidden"></div>
+                <div class="chibi girl">
+                    <div class="hair-girl-back"></div>
+                    <div class="head">
+                        <div class="eyes normal">
+                            <div class="eye"></div>
+                            <div class="eye"></div>
+                        </div>
+                        <div class="mouth neutral"></div>
+                    </div>
+                    <div class="torso girl-dress">
+                        <div class="arm left-arm down"></div>
+                        <div id="girl-hit-arm" class="arm right-arm down"></div>
+                        <div class="leg left-leg"></div>
+                        <div class="leg right-leg"></div>
+                    </div>
+                </div>
+                <div id="hit-effect" class="hit-effect hidden">💥</div>
+            </div>
+            
+            <!-- Boy Character -->
+            <div id="boy-container" class="character-wrapper">
+                <div id="boy-bubble" class="speech-bubble glass hidden"></div>
+                <div id="boy-body" class="chibi boy">
+                    <div class="hair-boy-back"></div>
+                    <div id="boy-head" class="head">
+                        <div class="hair-boy-front"></div>
+                        <div id="boy-eyes" class="eyes sad">
+                            <div class="eye"></div>
+                            <div class="eye"></div>
+                        </div>
+                        <div id="boy-mouth" class="mouth sad"></div>
+                    </div>
+                    <div class="torso boy-shirt">
+                        <div class="arm left-arm down"></div>
+                        <div class="arm right-arm down" id="boy-right-arm"></div>
+                        <div class="leg left-leg"></div>
+                        <div class="leg right-leg"></div>
+                    </div>
+                </div>
+                <!-- Reverting back to emoji bouquet injected via script to remove 'image bounding box' look -->
+            </div>
+        </div>
+        
+        <!-- Decision Buttons -->
+        <div id="decision-box" class="decision-box hidden">
+            <!-- Accept on the left, No on the right -->
+            <button id="btn-yes" class="glass-btn success">Accept the Bouquet 🥰</button>
+            <button id="btn-no" class="glass-btn danger">No 😤</button>
+        </div>
+        
+        <!-- Final Quotes Box (placed at the bottom) -->
+        <div id="final-quotes-box" class="final-quotes-box hidden"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
